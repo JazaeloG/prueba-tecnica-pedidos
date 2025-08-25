@@ -1,0 +1,120 @@
+@baseUrl = http://127.0.0.1:8000/api/v1
+@contentType = application/json
+
+### 🛒 1. ORDERS ENDPOINTS
+### ----------------------
+
+### 📋 Listar órdenes con paginación
+GET {{baseUrl}}/orders?page=1&size=10
+Content-Type: {{contentType}}
+
+### 🔍 Obtener orden específica por ID
+GET {{baseUrl}}/orders/1
+Content-Type: {{contentType}}
+
+### ➕ Crear nueva orden
+POST {{baseUrl}}/orders
+Content-Type: {{contentType}}
+
+{
+    "customer_name": "Juan Pérez",
+    "items": [
+        {
+            "name": "Laptop Gaming",
+            "price": 1500.00
+        },
+        {
+            "name": "Mouse Inalámbrico",
+            "price": 25.50
+        }
+    ]
+}
+
+### ➕ Crear otra orden de ejemplo
+POST {{baseUrl}}/orders
+Content-Type: {{contentType}}
+
+{
+    "customer_name": "María García",
+    "items": [
+        {
+            "name": "Teclado Mecánico",
+            "price": 89.99
+        },
+        {
+            "name": "Monitor 24\"",
+            "price": 299.99
+        }
+    ]
+}
+
+### 🗑️ Eliminar una orden
+DELETE {{baseUrl}}/orders/1
+Content-Type: {{contentType}}
+
+### 📊 2. REPORTS ENDPOINTS
+### -----------------------
+
+### 💰 Obtener reporte de ventas totales
+GET {{baseUrl}}/reports/sales
+Content-Type: {{contentType}}
+
+### 🏆 Obtener productos más vendidos
+GET {{baseUrl}}/reports/top-products
+Content-Type: {{contentType}}
+
+### 🔍 3. EJEMPLOS DE TESTING Y ERRORES
+### -----------------------------------
+
+### ❌ Intentar crear orden sin items
+POST {{baseUrl}}/orders
+Content-Type: {{contentType}}
+
+{
+    "customer_name": "Cliente Error",
+    "items": []
+}
+
+### ❌ Intentar crear orden con nombre vacío
+POST {{baseUrl}}/orders
+Content-Type: {{contentType}}
+
+{
+    "customer_name": "   ",
+    "items": [
+        {
+            "name": "Producto Test",
+            "price": 10.00
+        }
+    ]
+}
+
+### ❌ Intentar crear orden con precio inválido
+POST {{baseUrl}}/orders
+Content-Type: {{contentType}}
+
+{
+    "customer_name": "Cliente Test",
+    "items": [
+        {
+            "name": "Producto Error",
+            "price": 0.00
+        }
+    ]
+}
+
+### 🔍 Paginación - Página 2
+GET {{baseUrl}}/orders?page=2&size=5
+Content-Type: {{contentType}}
+
+### 🔍 Paginación - Tamaño personalizado
+GET {{baseUrl}}/orders?page=1&size=20
+Content-Type: {{contentType}}
+
+### ❌ Obtener orden que no existe
+GET {{baseUrl}}/orders/9999
+Content-Type: {{contentType}}
+
+### ❌ Eliminar orden que no existe
+DELETE {{baseUrl}}/orders/9999
+Content-Type: {{contentType}}
